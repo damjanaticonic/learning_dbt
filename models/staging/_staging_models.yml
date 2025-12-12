@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: stg_nba_games  # <--- This must match your SQL filename exactly
+    columns:
+      - name: game_id
+        data_type: STRING
+        constraints:
+          - type: not_null
+          - type: primary_key
+
+      - name: game_date  # <--- Add this new section!
+        data_type: STRING
+
+      - name: home_team
+        data_type: STRING
+      - name: home_score
+        data_type: INT64
+      - name: away_team
+        data_type: STRING
+      - name: away_score
+        data_type: INT64
+      - name: game_status
+        data_type: STRING

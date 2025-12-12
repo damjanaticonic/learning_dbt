@@ -1,0 +1,34 @@
+// 1. Define your Source (Point to your BigQuery Table)
+source: nba_games is table('iconic-data-analytics-dev.damjan_dev.stg_nba_games') {
+
+  // 2. Define Joins (Optional - if we had a separate teams table, we would join here)
+  // join_one: teams on home_team = teams.team_name
+
+  // 3. Define Dimensions (Rename or clean up columns on the fly)
+  dimension:
+    winner_name is sql: 
+      CASE 
+        WHEN home_score > away_score THEN home_team 
+        ELSE away_team 
+      END;
+
+  // 4. Define Measures (The "Metrics")
+  measure:
+    total_games is count()
+    home_wins is count() { where: home_score > away_score }
+    away_wins is count() { where: away_score > home_score }
+    
+    // We can even calculate percentages dynamically
+    home_win_rate is home_wins / total_games
+}
+
+// Query: Who are the top 5 teams by Home Win Rate?
+run: nba_games -> {
+  group_by: home_team
+  aggregate: 
+    total_games
+    home_wins
+    home_win_rate
+  order_by: home_win_rate desc
+  limit: 5
+}

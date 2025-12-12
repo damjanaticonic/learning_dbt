@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: nba_source
+    database: iconic-data-analytics-dev
+    schema: damjan_dev
+    tables:
+      - name: raw_nba_scores
+        description: "Raw game scores..."
+      
+      - name: raw_nba_box_scores  # <--- Add this section
+        description: "Player stats for every game"
